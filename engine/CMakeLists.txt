@@ -44,6 +44,6 @@ target_include_directories(mpf_engine PRIVATE ${PROTOZERO_INCLUDE_DIR})
 find_package(ZLIB REQUIRED)
 target_link_libraries(mpf_engine PRIVATE ZLIB::ZLIB)
 
-# External deps (nlohmann-json in M4) are find_package'd and linked here as
-# each milestone starts using them — not before, so an unused dependency
-# never masks a broken link line.
+# meeting.cpp (M4) is pure C++ structs/algorithms -- no JSON. nlohmann-json
+# is only needed where JSON <-> C++ translation actually happens, i.e.
+# bindings/ and api/ (M6), not here.
