@@ -1,6 +1,11 @@
 #include "mpf/graph.hpp"
+#include "mpf/serialize.hpp"
 
 #include <gtest/gtest.h>
+
+#include <filesystem>
+#include <fstream>
+#include <stdexcept>
 
 namespace {
 
@@ -36,6 +41,51 @@ TEST(Haversine, IsSymmetric) {
     const double ab = mpf::haversineMeters(47.14f, 9.52f, 47.20f, 9.60f);
     const double ba = mpf::haversineMeters(47.20f, 9.60f, 47.14f, 9.52f);
     EXPECT_NEAR(ab, ba, 1e-6);
+}
+
+// Serialization round-trip (Part J M5): saveGraph then loadGraph must
+// reproduce every field exactly -- this is what "byte-identical routing"
+// from a prebuilt blob depends on.
+struct ScopedTempFile {
+    std::filesystem::path path;
+    ~ScopedTempFile() {
+        std::error_code ec;
+        std::filesystem::remove(path, ec);
+    }
+};
+
+TEST(Serialize, RoundTripPreservesAllFields) {
+    Graph g;
+    g.head = {0, 2, 3, 3};
+    g.target = {1, 2, 2};
+    g.weight = {1, 5, 2};
+    g.lat = {47.1f, 47.2f, 47.3f};
+    g.lon = {9.5f, 9.6f, 9.7f};
+
+    ScopedTempFile tmp{std::filesystem::temp_directory_path() / "mpf_test_serialize_roundtrip.bin"};
+    mpf::saveGraph(g, tmp.path.string());
+    const Graph loaded = mpf::loadGraph(tmp.path.string());
+
+    EXPECT_EQ(loaded.head, g.head);
+    EXPECT_EQ(loaded.target, g.target);
+    EXPECT_EQ(loaded.weight, g.weight);
+    EXPECT_EQ(loaded.lat, g.lat);
+    EXPECT_EQ(loaded.lon, g.lon);
+    EXPECT_EQ(loaded.numNodes(), g.numNodes());
+    EXPECT_EQ(loaded.numEdges(), g.numEdges());
+}
+
+TEST(Serialize, LoadingMissingFileThrows) {
+    EXPECT_THROW(mpf::loadGraph("/nonexistent/path/mpf_no_such_file.bin"), std::runtime_error);
+}
+
+TEST(Serialize, LoadingGarbageFileThrowsOnBadMagic) {
+    ScopedTempFile tmp{std::filesystem::temp_directory_path() / "mpf_test_serialize_garbage.bin"};
+    {
+        std::ofstream out(tmp.path, std::ios::binary);
+        out << "not a graph blob, just some text";
+    }
+    EXPECT_THROW(mpf::loadGraph(tmp.path.string()), std::runtime_error);
 }
 
 }  // namespace
