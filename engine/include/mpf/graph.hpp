@@ -13,6 +13,12 @@ using Weight = std::uint32_t;  // travel time in SECONDS (integer -- avoids floa
 // Distance-array sentinel for "unreachable" (Part E2).
 inline constexpr Weight kInfWeight = std::numeric_limits<Weight>::max();
 
+// Sentinel for "no predecessor" in Dijkstra's optional parent[] array, and
+// for "no node found" in the grid snap index (M2). Kept as its own named
+// constant (rather than reusing kInfWeight) even though NodeId and Weight
+// share a representation, so the two concepts stay textually distinct.
+inline constexpr NodeId kNoNode = std::numeric_limits<NodeId>::max();
+
 // CSR (compressed sparse row) graph. The out-edges of node u live in the
 // half-open range [head[u], head[u+1]) into target/weight. This beats
 // unordered_map<int, vector<Edge>> for routing workloads: contiguous
