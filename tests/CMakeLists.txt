@@ -1,6 +1,8 @@
-# GoogleTest suite. RapidCheck fuzz tests join test_dijkstra.cpp at M3.
+# GoogleTest suite, plus the RapidCheck fuzz-vs-brute-force oracle in
+# test_dijkstra.cpp (Part J M3) -- the project's trust anchor.
 
 find_package(GTest CONFIG REQUIRED)
+find_package(rapidcheck CONFIG REQUIRED)
 
 add_executable(mpf_tests
     test_placeholder.cpp
@@ -15,6 +17,7 @@ target_link_libraries(mpf_tests PRIVATE
     mpf_warnings
     GTest::gtest
     GTest::gtest_main
+    rapidcheck_gtest
 )
 
 include(GoogleTest)
