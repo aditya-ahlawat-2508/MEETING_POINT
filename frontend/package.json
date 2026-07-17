@@ -1,0 +1,9 @@
+{
+  "name": "meeting-point-finder-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Placeholder — scaffolded in Milestone M7 (React + Vite + TypeScript + MapLibre GL JS). Not yet runnable.",
+  "scripts": {},
+  "dependencies": {},
+  "devDependencies": {}
+}

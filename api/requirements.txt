@@ -1,0 +1,3 @@
+# Pinned in Milestone M6. Expected: fastapi, uvicorn, pydantic.
+# The engine itself is not a pip dependency — it's the pybind11 module
+# built from bindings/ in the same repo.

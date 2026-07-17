@@ -1,0 +1,12 @@
+{
+  "name": "meeting-point-finder",
+  "version": "0.1.0",
+  "description": "Fair Meeting-Point Finder — C++20 routing engine core",
+  "dependencies": [
+    "libosmium",
+    "nlohmann-json",
+    "gtest",
+    "rapidcheck",
+    "benchmark"
+  ]
+}

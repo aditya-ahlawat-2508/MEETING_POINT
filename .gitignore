@@ -1,0 +1,40 @@
+# Build output
+/build/
+/build-*/
+/out/
+*.o
+*.obj
+*.a
+*.so
+*.dylib
+
+# vcpkg manifest-mode install tree
+/vcpkg_installed/
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+CMakeUserPresets.json
+
+# Data: OSM extracts + prebuilt graphs (large, not source; data/README.md
+# itself stays tracked to document what belongs here)
+/data/*.osm.pbf
+/data/*.graph.bin
+/data/*.pbf
+/data/*.bin
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Node / frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Editor / OS
+.DS_Store
+.vscode/
+.idea/
