@@ -24,6 +24,26 @@ set_target_properties(mpf_engine PROPERTIES
 
 target_link_libraries(mpf_engine PRIVATE mpf_warnings)
 
-# External deps (libosmium in M1, nlohmann-json in M4) are find_package'd
-# and linked here as each milestone starts using them — not before, so an
-# unused dependency never masks a broken link line.
+# --- libosmium (M1): header-only, so vcpkg ships no CMake package for it --
+# just a location to add to the include path (see its vcpkg `usage` file).
+find_path(OSMIUM_INCLUDE_DIR "osmium/version.hpp")
+if(NOT OSMIUM_INCLUDE_DIR)
+    message(FATAL_ERROR "libosmium headers not found — check vcpkg.json / vcpkg install")
+endif()
+target_include_directories(mpf_engine PRIVATE ${OSMIUM_INCLUDE_DIR})
+
+# libosmium's PBF reader depends on protozero (header-only) and zlib
+# (PBF blocks are zlib-deflated); bzip2/expat are for the .osm.bz2/.osm.xml
+# readers we don't use, so they're intentionally not linked here.
+find_path(PROTOZERO_INCLUDE_DIR "protozero/pbf_reader.hpp")
+if(NOT PROTOZERO_INCLUDE_DIR)
+    message(FATAL_ERROR "protozero headers not found — check vcpkg.json / vcpkg install")
+endif()
+target_include_directories(mpf_engine PRIVATE ${PROTOZERO_INCLUDE_DIR})
+
+find_package(ZLIB REQUIRED)
+target_link_libraries(mpf_engine PRIVATE ZLIB::ZLIB)
+
+# External deps (nlohmann-json in M4) are find_package'd and linked here as
+# each milestone starts using them — not before, so an unused dependency
+# never masks a broken link line.
