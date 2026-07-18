@@ -1,0 +1,123 @@
+.app {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+}
+
+.map-container {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.side-panel {
+  flex: 0 0 340px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.25rem;
+  overflow-y: auto;
+  background: #ffffff;
+  border-left: 1px solid #e2e8f0;
+}
+
+.side-panel h1 {
+  font-size: 1.15rem;
+  margin: 0 0 0.25rem 0;
+}
+
+.subtitle {
+  font-size: 0.8rem;
+  color: #64748b;
+  margin: 0;
+}
+
+.fairness-toggle {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.fairness-toggle button {
+  flex: 1;
+  padding: 0.5rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #f8fafc;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.fairness-toggle button.active {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: white;
+}
+
+.results-panel h2 {
+  font-size: 0.95rem;
+  margin: 0 0 0.5rem 0;
+}
+
+.status {
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+.status.error {
+  color: #dc2626;
+}
+
+.status.warning {
+  color: #b45309;
+}
+
+.results-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.results-list li {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 0.6rem 0.75rem;
+}
+
+.results-list-header {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.results-list-header .rank {
+  font-weight: 700;
+  color: #2563eb;
+}
+
+.results-list-header .name {
+  flex: 1;
+  font-weight: 600;
+}
+
+.results-list-header .score {
+  font-variant-numeric: tabular-nums;
+  color: #334155;
+}
+
+.per-friend {
+  margin-top: 0.35rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.per-friend-chip {
+  font-size: 0.72rem;
+  background: #f1f5f9;
+  border-radius: 999px;
+  padding: 0.15rem 0.5rem;
+  color: #475569;
+}
